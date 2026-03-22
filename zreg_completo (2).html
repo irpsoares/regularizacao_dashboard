@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>ZREG · Bracell</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#0e1117;--s1:#161b27;--s2:#1e2536;--s3:#242f45;--bd:#2a3347;--bd2:#334060;
+  --tx:#e8ecf4;--mu:#7a8aaa;--dm:#4a5670;
+  --ac:#3d8ef0;--acg:rgba(61,142,240,.14);
+  --gn:#22c55e;--gng:rgba(34,197,94,.12);
+  --am:#f59e0b;--amg:rgba(245,158,11,.12);
+  --rd:#ef4444;--rdg:rgba(239,68,68,.12);
+  --vi:#8b5cf6;--vig:rgba(139,92,246,.12);
+  --r:10px;--rs:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;font-size:14px}
+
+/* ── HEADER ── */
+.hdr{height:56px;background:var(--s1);border-bottom:1px solid var(--bd);display:flex;align-items:center;padding:0 20px;gap:12px;position:sticky;top:0;z-index:300}
+.hdr-logo{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--vi),var(--ac));display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff}
+.hdr-t{font-weight:700;font-size:14px}.hdr-s{font-size:11px;color:var(--mu)}
+.hdr-r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ntab{padding:7px 15px;border-radius:var(--rs);font-size:12px;font-weight:700;cursor:pointer;border:1px solid var(--bd);background:var(--s2);color:var(--mu);font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.ntab:hover{border-color:var(--bd2);color:var(--tx)}.ntab.on{border-color:var(--ac);color:var(--ac);background:var(--acg)}
+.ntab.fl{background:linear-gradient(135deg,var(--vi),var(--ac));color:#fff!important;border-color:transparent!important}
+.hdt{font-family:'DM Mono',monospace;font-size:11px;color:var(--mu)}
+
+/* ── VIEWS ── */
+.view{display:none}.view.on{display:block}
+#vfl{background:#07090d;min-height:calc(100vh - 56px);display:flex;flex-direction:column}
+
+/* ── FLUXO CONTROLS ── */
+.fctrl{height:48px;background:#09091e;border-bottom:1px solid #1a2240;display:flex;align-items:center;padding:0 18px;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.cb{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;border:none;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
+.cb-p{background:var(--gn);color:#fff}.cb-p.on{background:var(--am)}
+.cb-ds{background:var(--vi);color:#fff}.cb-ds:hover{opacity:.85}
+.cb-dn{background:#374151;color:#d1d5db}.cb-dn:hover{opacity:.85}
+.cb-n{background:#0f142a;border:1px solid #1a2240;color:#c0c8e0}.cb-n:hover{border-color:#2a3550}
+.cb-r{background:#0f142a;border:1px solid #1a2240;color:#5a6880}.cb-r:hover{border-color:var(--rd);color:var(--rd)}
+.fctr{font-family:'DM Mono',monospace;font-size:11px;color:#4a5670}
+.fspd{display:flex;align-items:center;gap:5px;margin-left:auto}
+.fspd span{font-size:10px;color:#2e3a58}
+.sp{padding:4px 9px;border-radius:4px;font-size:10px;font-weight:700;cursor:pointer;border:1px solid #1a2240;background:#0f142a;color:#4a5670;font-family:'DM Mono',monospace;transition:all .15s}
+.sp.on{border-color:var(--ac);color:var(--ac)}
+
+/* ── INFO BAR ── */
+.fibar{min-height:46px;background:#06060f;border-bottom:1px solid #1a2240;display:flex;align-items:center;padding:0 18px;gap:10px;flex-shrink:0}
+.ibn{font-family:'DM Mono',monospace;font-size:10px;font-weight:700;padding:2px 9px;border-radius:20px;flex-shrink:0}
+.ibl{font-size:13px;font-weight:700;color:#dde3f4}.ibd{color:#1a2240;flex-shrink:0}
+.ibr{font-size:11px;font-weight:700;flex-shrink:0}
+.ibx{font-size:11px;color:#2e3a58;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ibk{font-size:10px;color:#1a2240;margin-left:auto;white-space:nowrap}
+.ibk kbd{background:#09091e;border:1px solid #1a2240;border-radius:3px;padding:1px 5px;font-family:'DM Mono',monospace;font-size:9px;color:#2e3a58}
+.demo-b{margin-left:6px;font-size:9px;font-weight:800;padding:2px 8px;border-radius:20px;border:1px solid;letter-spacing:.4px;display:none}
+.demo-b.on{display:inline-block}
+.demo-sim{background:rgba(34,197,94,.15);border-color:var(--gn);color:var(--gn)}
+.demo-nao{background:rgba(239,68,68,.15);border-color:var(--rd);color:var(--rd)}
+
+/* ── CANVAS ── */
+.fcanv{flex:1;overflow:auto;padding:24px;background:#07090d}
+.fwrap{position:relative;width:1340px;margin:0 auto}
+
+/* ── POOL & LANES ── */
+.pool{border:1.5px solid #1a2240;border-radius:8px;background:#09091e;overflow:visible;position:relative}
+.lane{display:flex;border-bottom:1.5px solid #1a2240;position:relative}
+.lane:last-child{border-bottom:none}
+.llbl{width:90px;flex-shrink:0;border-right:1.5px solid #1a2240;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 5px;gap:5px}
+.llbl .ico{font-size:14px}
+.llbl .nm{font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;text-align:center;line-height:1.3}
+.lu .llbl{background:rgba(61,142,240,.04);border-right-color:rgba(61,142,240,.3)}.lu .nm{color:rgba(61,142,240,.75)}
+.lb .llbl{background:rgba(245,158,11,.04);border-right-color:rgba(245,158,11,.3)}.lb .nm{color:rgba(245,158,11,.75)}
+.lt .llbl{background:rgba(34,197,94,.04);border-right-color:rgba(34,197,94,.3)}.lt .nm{color:rgba(34,197,94,.75)}
+.ls .llbl{background:rgba(139,92,246,.04);border-right-color:rgba(139,92,246,.3)}.ls .nm{color:rgba(139,92,246,.75)}
+.lbody{flex:1;position:relative}
+
+/* ── NODES ── */
+.nd{position:absolute;cursor:default}
+.bx{border-radius:5px;border:1.5px solid #1c2440;background:#0c1022;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7px 8px;gap:3px;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.nn{font-family:'DM Mono',monospace;font-size:8px;font-weight:700;padding:1px 6px;border-radius:20px;transition:all .3s}
+.nl{font-size:10px;font-weight:500;line-height:1.3;color:#3a4e6a;transition:color .3s}
+.nd-i .bx{border-style:dashed;border-color:#141e34;background:rgba(255,255,255,.018)}
+.nd-i .nl{color:#1e2c4e;font-size:9.5px}
+.circ{position:absolute;border-radius:50%;width:28px;height:28px;transition:all .4s}
+.cs{background:#12432a;border:2.5px solid var(--gn)}.ce{background:#431212;border:2.5px solid var(--rd)}
+.dmd{position:absolute}
+.di{width:60px;height:60px;transform:rotate(45deg);border:1.5px solid rgba(245,158,11,.45);background:rgba(245,158,11,.09);border-radius:3px;display:flex;align-items:center;justify-content:center;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.dt{transform:rotate(-45deg);font-size:8.5px;font-weight:800;color:#c48a28;text-align:center;line-height:1.2}
+
+/* lane-specific base colours */
+.lu .bx{border-color:rgba(61,142,240,.25);background:rgba(61,142,240,.06)}.lu .nn{background:rgba(61,142,240,.12);color:rgba(61,142,240,.9)}
+.lb .bx{border-color:rgba(245,158,11,.25);background:rgba(245,158,11,.06)}.lb .nn{background:rgba(245,158,11,.12);color:rgba(245,158,11,.9)}
+.lt .bx{border-color:rgba(34,197,94,.25);background:rgba(34,197,94,.06)}.lt .nn{background:rgba(34,197,94,.12);color:rgba(34,197,94,.9)}
+.ls .bx{border-color:rgba(139,92,246,.25);background:rgba(139,92,246,.06)}.ls .nn{background:rgba(139,92,246,.12);color:rgba(139,92,246,.9)}
+
+/* ACTIVE */
+.nd.act .bx{border-color:var(--ac)!important;background:rgba(61,142,240,.18)!important;box-shadow:0 0 0 3px rgba(61,142,240,.22),0 0 24px rgba(61,142,240,.28);transform:scale(1.07)}
+.nd.act .nl{color:#e0e8ff;font-weight:700}.nd.act .nn{background:rgba(61,142,240,.28)!important;color:var(--ac)!important}
+.dmd.act .di{border-color:var(--am);background:rgba(245,158,11,.25);box-shadow:0 0 0 4px rgba(245,158,11,.22),0 0 22px rgba(245,158,11,.28);transform:rotate(45deg) scale(1.12)}
+.dmd.act .dt{color:#fbbf24}
+.circ.act{box-shadow:0 0 0 6px rgba(61,142,240,.24),0 0 20px rgba(61,142,240,.32);transform:scale(1.2)}
+
+/* DONE */
+.nd.done .bx{border-color:rgba(34,197,94,.38)!important;background:rgba(34,197,94,.07)!important;opacity:.62}
+.nd.done .nl{color:#1a3a28}
+.dmd.done .di{border-color:rgba(34,197,94,.3);opacity:.62}.circ.done{opacity:.52}
+
+/* ── SVG PATHS ── */
+#fsvg{position:absolute;top:0;left:0;pointer-events:none;overflow:visible;z-index:20}
+.fp{fill:none;stroke:#1a2240;stroke-width:1.6;transition:stroke .4s,stroke-width .4s,filter .4s}
+.fp.lit{stroke:var(--ac);stroke-width:2.4;filter:drop-shadow(0 0 4px rgba(61,142,240,.55))}
+.fp.donep{stroke:rgba(34,197,94,.42);stroke-width:1.6}
+.fp.warn{stroke:var(--rd)}.fp.d{stroke-dasharray:5 3}
+.fe{font-size:9px;font-weight:800;font-family:'DM Sans',sans-serif;pointer-events:none}
+.fe-s{fill:var(--gn)}.fe-n{fill:var(--rd)}.fe-i{fill:rgba(245,158,11,.8);font-size:8px}
+
+/* ── DECISION PANEL ── */
+#dpan{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#0c0f20;border:1.5px solid var(--am);border-radius:12px;padding:18px 22px;display:none;flex-direction:column;gap:12px;z-index:500;min-width:340px;max-width:480px;box-shadow:0 8px 48px rgba(0,0,0,.92);animation:pup .25s ease}
+@keyframes pup{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+#dpan.open{display:flex}
+.dp-tag{font-size:9px;font-weight:800;color:var(--am);letter-spacing:.5px;text-transform:uppercase;display:flex;align-items:center;gap:6px}
+.dp-q{font-size:14px;font-weight:800;color:#dde3f4;line-height:1.3}
+.dp-sub{font-size:11px;color:#3a4d6a;line-height:1.5}
+.dp-row{display:flex;gap:10px}
+.dp-s{flex:1;padding:10px;border-radius:7px;background:rgba(34,197,94,.1);border:1.5px solid var(--gn);color:var(--gn);font-size:13px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.dp-s:hover{background:var(--gn);color:#fff}
+.dp-n{flex:1;padding:10px;border-radius:7px;background:rgba(239,68,68,.1);border:1.5px solid var(--rd);color:var(--rd);font-size:13px;font-weight:800;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.dp-n:hover{background:var(--rd);color:#fff}
+
+/* ── DEMO OVERLAY ── */
+#dov{position:fixed;top:114px;right:18px;background:#0c0f20;border:1.5px solid var(--vi);border-radius:10px;padding:14px 18px;display:none;flex-direction:column;gap:5px;z-index:400;min-width:230px;box-shadow:0 4px 24px rgba(0,0,0,.7)}
+#dov.on{display:flex}
+.dov-hd{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.dov-it{font-size:10.5px;padding:3px 8px;border-radius:5px;border:1px solid #1a2240;color:#3a4d6a;transition:all .3s;white-space:nowrap}
+.dov-it.cur{background:rgba(61,142,240,.13);border-color:var(--ac);color:var(--ac);font-weight:700}
+.dov-it.dn{color:rgba(34,197,94,.55);border-color:rgba(34,197,94,.18)}
+
+/* ── TOAST ── */
+#tst{position:fixed;top:70px;right:16px;background:#0c0f20;border:1px solid #1a2240;border-radius:7px;padding:9px 15px;font-size:12px;font-weight:600;color:#dde3f4;z-index:600;opacity:0;pointer-events:none;transition:all .3s;transform:translateX(12px)}
+#tst.s{opacity:1;transform:translateX(0)}
+#tst.ok{border-color:var(--gn);color:var(--gn)}#tst.wa{border-color:var(--am);color:var(--am)}#tst.in{border-color:var(--ac);color:var(--ac)}
+
+/* ── FINAL CARD ── */
+#fin{position:fixed;inset:0;z-index:700;background:rgba(0,0,0,.84);display:none;align-items:center;justify-content:center}
+#fin.open{display:flex}
+.fin-bx{background:#0c0f20;border:1.5px solid var(--gn);border-radius:14px;padding:32px 38px;text-align:center;max-width:420px;box-shadow:0 0 64px rgba(34,197,94,.15);animation:fpop .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes fpop{from{opacity:0;transform:scale(.75)}to{opacity:1;transform:scale(1)}}
+.fin-ico{font-size:44px;margin-bottom:10px}
+.fin-ttl{font-size:20px;font-weight:800;margin-bottom:6px}
+.fin-sub{font-size:12px;color:#3a4d6a;line-height:1.6;margin-bottom:18px}
+.fin-bts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.fb{padding:9px 20px;border-radius:7px;font-size:13px;font-weight:800;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.fb-g{background:var(--gn);color:#fff}.fb-v{background:var(--vig);border:1.5px solid var(--vi);color:var(--vi)}
+.fb-r{background:var(--rdg);border:1.5px solid var(--rd);color:var(--rd)}
+
+/* ══ FORMULÁRIO ══ */
+.sbar{background:var(--s1);border-bottom:1px solid var(--bd);padding:0 28px;display:flex;align-items:center;overflow-x:auto}
+.stp{display:flex;align-items:center;gap:9px;padding:15px 16px;cursor:pointer;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+.stp:hover{background:var(--s2)}.stp.active{border-bottom-color:var(--ac)}.stp.done{border-bottom-color:var(--gn)}.stp.locked{opacity:.35;cursor:not-allowed}
+.snum{width:21px;height:21px;border-radius:50%;background:var(--s2);border:1.5px solid var(--bd2);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;font-family:'DM Mono',monospace}
+.stp.active .snum{background:var(--ac);border-color:var(--ac);color:#fff}.stp.done .snum{background:var(--gn);border-color:var(--gn);color:#fff}
+.slbl{font-size:12.5px;font-weight:500}.stp.active .slbl{color:var(--ac)}.stp.done .slbl{color:var(--gn)}.ssep{color:var(--dm);font-size:11px;padding:0 2px}
+.fmain{max-width:940px;margin:0 auto;padding:28px 20px 80px}
+.pg{display:none}.pg.active{display:block;animation:fi .22s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.fl{display:flex;flex-direction:column;gap:5px}
+.fl label{font-size:10.5px;font-weight:700;color:var(--mu);letter-spacing:.5px;text-transform:uppercase}
+.fl label .req{color:var(--rd);margin-left:2px}
+input[type=text],input[type=date],input[type=number],input[type=email],select,textarea{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);color:var(--tx);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 11px;outline:none;transition:border-color .15s,box-shadow .15s;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px var(--acg)}
+input[readonly]{color:var(--mu);background:var(--s1);border-style:dashed;cursor:default}
+textarea{resize:vertical;min-height:72px}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a8aaa' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:32px}
+.rg{display:flex;gap:8px}.rb{flex:1;padding:8px 10px;border-radius:var(--rs);border:1.5px solid var(--bd);background:var(--s2);cursor:pointer;text-align:center;font-size:13px;font-weight:600;transition:all .15s;user-select:none}
+.rb.yes.sel{border-color:var(--gn);background:var(--gng);color:var(--gn)}.rb.no.sel{border-color:var(--rd);background:var(--rdg);color:var(--rd)}
+.irow{display:flex;align-items:center;justify-content:space-between;gap:20px}.irow .q{font-size:13px;flex:1}.irow .rg{width:170px;flex-shrink:0}
+.sec{margin-bottom:26px}.sec-h{display:flex;align-items:center;gap:10px;margin-bottom:14px;padding-bottom:11px;border-bottom:1px solid var(--bd)}
+.sec-n{width:23px;height:23px;border-radius:6px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;flex-shrink:0}
+.sec-t{font-weight:700;font-size:14.5px}
+.pbox{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:13px 15px;font-size:11px;color:var(--mu);line-height:1.7;margin-bottom:16px}
+.pbox strong{color:var(--tx)}
+.btn{padding:9px 20px;border-radius:var(--rs);font-size:13px;font-weight:700;cursor:pointer;border:none;transition:all .15s;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:5px}
+.bt-p{background:var(--ac);color:#fff}.bt-p:hover{background:#5ba3f5}
+.bt-s{background:var(--s2);border:1px solid var(--bd);color:var(--tx)}.bt-s:hover{border-color:var(--bd2)}
+.bt-g{background:var(--gng);border:1.5px solid var(--gn);color:var(--gn)}.bt-g:hover{background:var(--gn);color:#fff}
+.bt-a{background:var(--amg);border:1.5px solid var(--am);color:var(--am)}
+.abar{position:fixed;bottom:0;left:0;right:0;background:var(--s1);border-top:1px solid var(--bd);padding:12px 28px;display:flex;justify-content:space-between;align-items:center;z-index:200}
+.abm{font-size:12px;color:var(--mu)}
+.alt{border-radius:var(--rs);padding:11px 14px;margin-bottom:14px;font-size:12px;border:1px solid;display:flex;gap:9px;align-items:flex-start}
+.ai{border-color:var(--ac);background:var(--acg)}.aw{border-color:var(--am);background:var(--amg)}.ag{border-color:var(--gn);background:var(--gng)}.ar{border-color:var(--rd);background:var(--rdg)}
+.tax-gr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.tc{background:var(--s2);border:1px solid var(--bd);border-radius:var(--rs);padding:10px}
+.tc label{display:block;font-size:9.5px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px}
+.wft{display:flex;flex-direction:column;position:relative}.wft::before{content:'';position:absolute;left:18px;top:0;bottom:0;width:2px;background:var(--bd)}
+.wfs{display:flex;gap:14px;padding:11px 0;position:relative;z-index:1}
+.wd{width:36px;height:36px;border-radius:50%;flex-shrink:0;border:2px solid var(--bd);background:var(--s1);display:flex;align-items:center;justify-content:center;font-size:15px}
+.wd.acc{border-color:var(--ac);background:var(--acg)}.wd.amb{border-color:var(--am);background:var(--amg)}.wd.grn{border-color:var(--gn);background:var(--gng)}
+.wi{flex:1;padding-top:5px}.wt{font-weight:700;font-size:13px}.wd2{font-size:11px;color:var(--mu);margin-top:2px}
+.wtag{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;margin-top:4px}
+.wtr{background:var(--gng);color:var(--gn);border:1px solid var(--gn)}.wta{background:var(--amg);color:var(--am);border:1px solid var(--am)}
+.tbar{display:flex;border-bottom:1px solid var(--bd);margin-bottom:20px}
+.tab{padding:11px 18px;cursor:pointer;font-size:13px;font-weight:500;border-bottom:2px solid transparent;color:var(--mu);transition:all .18s}
+.tab:hover{color:var(--tx)}.tab.active{color:var(--ac);border-bottom-color:var(--ac)}
+.tp{display:none}.tp.active{display:block}
+.dt1{width:100%;border-collapse:collapse;font-size:12.5px}
+.dt1 th{background:var(--s2);padding:7px 10px;text-align:left;font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--bd)}
+.dt1 td{padding:7px 10px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.dt1 tr:hover td{background:var(--s2)}
+.addr{margin-top:7px;font-size:12px;padding:5px 12px;background:var(--s2);border:1px dashed var(--bd2);color:var(--mu);border-radius:var(--rs);cursor:pointer}
+.addr:hover{color:var(--ac);border-color:var(--ac)}
+.govr{border-radius:var(--r);padding:14px 18px;margin-top:16px;display:none;border:1.5px solid;animation:fi .3s ease}
+.govr.reg{border-color:var(--gn);background:var(--gng)}.govr.ano{border-color:var(--rd);background:var(--rdg)}
+.rb2{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:7px}
+.reg .rb2{background:var(--gn);color:#fff}.ano .rb2{background:var(--rd);color:#fff}
+.govr h4{font-size:13px;font-weight:700;margin-bottom:4px}.govr p{font-size:12px;color:var(--mu)}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;z-index:999;opacity:0;pointer-events:none;transition:opacity .2s}
+.mo.open{opacity:1;pointer-events:all}
+.mb{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:26px;max-width:460px;width:90%;box-shadow:0 4px 24px rgba(0,0,0,.4)}
+.mb h3{font-size:15px;font-weight:700;margin-bottom:10px}.mb p{font-size:13px;color:var(--mu);margin-bottom:18px;line-height:1.6}
+.mac{display:flex;gap:10px;justify-content:flex-end}
+.hr{border:none;border-top:1px solid var(--bd);margin:18px 0}
+.mono{font-family:'DM Mono',monospace}
+
+/* ══ DASHBOARD ══ */
+.dash{max-width:1100px;margin:0 auto;padding:28px 20px 60px}
+.kg{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:28px}
+.kc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+.kl{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--mu);margin-bottom:6px}
+.kv{font-size:26px;font-weight:800;margin-bottom:2px;font-family:'DM Mono',monospace}
+.ks{font-size:11px;color:var(--mu)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.cc{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px}
+.ct{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+.cs{font-size:11px;color:var(--mu);font-weight:400}
+.bw{display:flex;flex-direction:column;gap:10px}
+.bi{display:flex;flex-direction:column;gap:4px}
+.bm{display:flex;justify-content:space-between;align-items:center}
+.bl{font-size:11px;color:var(--mu)}.bv{font-size:11px;font-weight:700;font-family:'DM Mono',monospace}
+.bt2{height:8px;background:var(--s2);border-radius:4px;overflow:hidden}
+.bf{height:100%;border-radius:4px;transition:width .6s cubic-bezier(.4,0,.2,1)}
+.tc2{background:var(--s1);border:1px solid var(--bd);border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+.tt{font-size:13px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dt2{width:100%;border-collapse:collapse;font-size:12px}
+.dt2 th{background:var(--s2);padding:8px 12px;text-align:left;font-size:10px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--bd);white-space:nowrap}
+.dt2 td{padding:9px 12px;border-bottom:1px solid var(--bd);vertical-align:middle}
+.dt2 tr:hover td{background:var(--s2)}
+.pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:20px;font-size:10.5px;font-weight:700;border:1px solid}
+.pg2{border-color:var(--gn);color:var(--gn);background:var(--gng)}.pr2{border-color:var(--rd);color:var(--rd);background:var(--rdg)}.pb2{border-color:var(--ac);color:var(--ac);background:var(--acg)}
+.dnut{display:flex;align-items:center;gap:20px}
+.dleg{display:flex;flex-direction:column;gap:8px}.dli{display:flex;align-items:center;gap:7px;font-size:12px}
+.dldo{width:10px;height:10px;border-radius:50%;flex-shrink:0}.dlp{font-weight:700;font-family:'DM Mono',monospace;margin-left:auto}
+.nd3{text-align:center;padding:32px;color:var(--mu);font-size:13px}
+.aws-note{background:var(--s1);border:1.5px solid rgba(139,92,246,.3);border-radius:var(--r);padding:18px 20px}
+</style>
+</head>
+<body>
+<!-- ═══ HEADER ═══ -->
+<header class="hdr">
+  <div class="hdr-logo">B</div>
+  <div><div class="hdr-t">Bracell · ZREG — Regularização de Compras</div><div class="hdr-s">Política de Compras · Item 4.1.4</div></div>
+  <nav class="hdr-r">
+    <button class="ntab on" id="nav-form"  onclick="sv('form')">📋 Formulário</button>
+    <button class="ntab fl"  id="nav-fluxo" onclick="sv('fluxo')">▶ Fluxo ZREG</button>
+    <button class="ntab"    id="nav-dash"  onclick="sv('dash')">📊 Dashboard</button>
+    <span class="hdt mono" id="ld">--</span>
+  </nav>
+</header>
+
+<!-- ═══ VIEW: FORMULÁRIO ═══ -->
+<div class="view on" id="view-form">
+<nav class="sbar">
+  <div class="stp active" data-step="1" onclick="gs(1)"><div class="snum">1</div><span class="slbl">Governança</span></div>
+  <span class="ssep">›</span>
+  <div class="stp locked" data-step="2" onclick="gs(2)"><div class="snum">2</div><span class="slbl">Capa</span></div>
+  <span class="ssep">›</span>
+  <div class="stp locked" data-step="3" onclick="gs(3)"><div class="snum">3</div><span class="slbl">Itens</span></div>
+  <span class="ssep">›</span>
+  <div class="stp locked" data-step="4" onclick="gs(4)"><div class="snum">4</div><span class="slbl">Tributação</span></div>
+  <span class="ssep">›</span>
+  <div class="stp locked" data-step="5" onclick="gs(5)"><div class="snum">5</div><span class="slbl">Workflow</span></div>
+</nav>
+<div class="fmain">
+
+<div class="pg active" id="page-1">
+  <div class="pbox"><strong>4.1.4 Exceções:</strong> Casos emergenciais onde o requisitante precisou agir de forma imediata para evitar paralisação, riscos financeiros ou ameaças à segurança são <strong>Regularização</strong>. Casos sem atender esses critérios são <strong>Anomalias</strong> direcionadas pela Controladoria.</div>
+  <div class="sec"><div class="sec-h"><div class="sec-n">1</div><div class="sec-t">Caracterização da Situação</div></div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div><div class="irow"><div class="q">A situação foi <strong>emergencial</strong>?</div><div class="rg"><div class="rb yes" onclick="sR('q1','sim',this)">✓ Sim</div><div class="rb no" onclick="sR('q1','nao',this)">✗ Não</div></div></div><input type="hidden" id="q1"/></div>
+      <div><div class="irow"><div class="q">Houve <strong>risco relevante</strong> (operacional, financeiro, segurança)?</div><div class="rg"><div class="rb yes" onclick="sR('q2','sim',this)">✓ Sim</div><div class="rb no" onclick="sR('q2','nao',this)">✗ Não</div></div></div><input type="hidden" id="q2"/></div>
+      <div><div class="irow"><div class="q">Havia <strong>impossibilidade de seguir o fluxo normal</strong>?</div><div class="rg"><div class="rb yes" onclick="sR('q3','sim',this)">✓ Sim</div><div class="rb no" onclick="sR('q3','nao',this)">✗ Não</div></div></div><input type="hidden" id="q3"/></div>
+      <div><div class="irow"><div class="q">O responsável está <strong>ciente das regras e penalidades</strong>?</div><div class="rg"><div class="rb yes" onclick="sR('q4','sim',this)">✓ Sim</div><div class="rb no" onclick="sR('q4','nao',this)">✗ Não</div></div></div><input type="hidden" id="q4"/></div>
+    </div>
+  </div>
+  <div class="govr" id="govr"><div class="rb2" id="gbadge"></div><h4 id="gh4"></h4><p id="gp"></p></div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px">
+    <button class="btn bt-a" onclick="calcG()">⚡ Calcular</button>
+    <button class="btn bt-g" id="btn-ng" style="display:none" onclick="gs(2)">Avançar →</button>
+  </div>
+</div>
+
+<div class="pg" id="page-2">
+  <div class="alt ai">ℹ️ Classificação: <strong id="cap-cl">—</strong></div>
+  <div class="sec"><div class="sec-h"><div class="sec-n" style="background:var(--vi)">📌</div><div class="sec-t">Pagador de Custo</div></div>
+    <div class="g2">
+      <div class="fl"><label>Solicitante <span class="req">*</span></label><select id="sel-s" onchange="onS()"><option value="">— Selecione —</option></select></div>
+      <div class="fl"><label>E-mail</label><input type="email" id="s-em" readonly/></div>
+      <div class="fl"><label>Centro de Custo <span class="req">*</span></label><select id="sel-c" onchange="onC()"><option value="">— Selecione —</option></select></div>
+      <div class="fl"><label>Data / Hora</label><input type="text" id="cap-dt" readonly class="mono"/></div>
+      <div class="fl"><label>Área</label><input type="text" id="s-ar" readonly/></div>
+      <div class="fl"><label>Gestor</label><input type="text" id="c-g" readonly/></div>
+      <div class="fl"><label>Diretor</label><input type="text" id="c-d" readonly/></div>
+      <div class="fl"><label>Criado por <span class="req">*</span></label><input type="text" id="criador" placeholder="Nome completo"/></div>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <div class="sec"><div class="sec-h"><div class="sec-n" style="background:var(--gn)">🏢</div><div class="sec-t">Fornecedor</div></div>
+    <div class="g3">
+      <div class="fl"><label>CNPJ <span class="req">*</span></label><select id="sel-f" onchange="onF()"><option value="">— Selecione —</option></select></div>
+      <div class="fl"><label>Cód. SAP</label><input type="text" id="f-sp" readonly/></div>
+      <div class="fl"><label>Nome</label><input type="text" id="f-nm" readonly/></div>
+    </div>
+  </div>
+  <div class="hr"></div>
+  <div class="g3">
+    <div class="fl"><label>Tipo</label><input type="text" value="REGULARIZAÇÃO" readonly class="mono"/></div>
+    <div class="fl"><label>Condição de Pagamento <span class="req">*</span></label><select id="sel-cp"><option value="">— Selecione —</option></select></div>
+    <div class="fl"><label>Valor Total (R$) <span class="req">*</span></label><input type="number" id="vt" step="0.01" placeholder="0,00"/></div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn bt-s" onclick="gs(1)">← Voltar</button><button class="btn bt-p" onclick="gs(3)">Avançar →</button></div>
+</div>
+
+<div class="pg" id="page-3">
+  <div class="tbar"><div class="tab active" onclick="swT('tm',this)">📦 Material</div><div class="tab" onclick="swT('ts',this)">🔧 Serviço</div></div>
+  <div class="tp active" id="tm">
+    <div style="overflow-x:auto"><table class="dt1"><thead><tr><th>#</th><th>Código</th><th>Texto Breve</th><th>Und.</th><th>Qtd.</th><th>V.Unit.</th><th>Total</th><th></th></tr></thead><tbody id="mt"><tr><td>1</td><td><input type="text"/></td><td><input type="text" readonly/></td><td><input type="text" readonly style="width:50px"/></td><td><input type="number" style="width:70px" oninput="rc(this)"/></td><td><input type="number" step="0.01" oninput="rc(this)"/></td><td><input type="text" readonly class="mono"/></td><td><button class="btn bt-s" style="padding:3px 7px;font-size:11px" onclick="rr(this)">✕</button></td></tr></tbody></table></div>
+    <button class="addr" onclick="ar('m')">+ Adicionar</button>
+    <div class="fl" style="margin-top:12px"><label>Justificativa <span class="req">*</span></label><textarea id="mj" style="min-height:72px"></textarea></div>
+  </div>
+  <div class="tp" id="ts">
+    <div style="overflow-x:auto"><table class="dt1"><thead><tr><th>#</th><th>Código</th><th>Texto Breve</th><th>Und.</th><th>Qtd.</th><th>V.Unit.</th><th>Total</th><th></th></tr></thead><tbody id="st"><tr><td>1</td><td><input type="text"/></td><td><input type="text" readonly/></td><td><input type="text" readonly style="width:50px"/></td><td><input type="number" style="width:70px" oninput="rc(this)"/></td><td><input type="number" step="0.01" oninput="rc(this)"/></td><td><input type="text" readonly class="mono"/></td><td><button class="btn bt-s" style="padding:3px 7px;font-size:11px" onclick="rr(this)">✕</button></td></tr></tbody></table></div>
+    <button class="addr" onclick="ar('s')">+ Adicionar</button>
+    <div class="fl" style="margin-top:12px"><label>Justificativa <span class="req">*</span></label><textarea id="sj" style="min-height:72px"></textarea></div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button class="btn bt-s" onclick="gs(2)">← Voltar</button><button class="btn bt-p" onclick="gs(4)">Avançar →</button></div>
+</div>
+
+<div class="pg" id="page-4">
+  <div class="alt aw">⚠️ Validação tributária obrigatória antes do workflow.</div>
+  <div class="g4" style="margin-bottom:12px">
+    <div class="fl"><label>NCM</label><input type="text" id="t-ncm" class="mono" placeholder="0000.00.00"/></div>
+    <div class="fl"><label>CST</label><input type="text" id="t-cst" class="mono" placeholder="000"/></div>
+    <div class="fl"><label>CFOP</label><input type="text" id="t-cf" class="mono" placeholder="0000"/></div>
+  </div>
+  <div class="tax-gr">
+    <div class="tc"><label>ICMS (%)</label><input type="number" id="t-ic" step="0.01" oninput="cT()"/></div>
+    <div class="tc"><label>PIS (%)</label><input type="number" id="t-pi" step="0.01" oninput="cT()"/></div>
+    <div class="tc"><label>COFINS (%)</label><input type="number" id="t-co" step="0.01" oninput="cT()"/></div>
+    <div class="tc"><label>IPI (%)</label><input type="number" id="t-ip" step="0.01" oninput="cT()"/></div>
+  </div>
+  <div class="g4">
+    <div class="fl"><label>Qtd.</label><input type="number" id="t-qt" oninput="cT()"/></div>
+    <div class="fl"><label>Valor Unit. (R$)</label><input type="number" id="t-vu" step="0.01" oninput="cT()"/></div>
+    <div class="fl"><label>Total Bruto</label><input type="text" id="t-vb" readonly class="mono"/></div>
+    <div class="fl"><label>IVA (auto)</label><input type="text" id="t-iv" readonly class="mono"/></div>
+    <div class="fl"><label>Total Líquido</label><input type="text" id="t-vl" readonly class="mono"/></div>
+  </div>
+  <div class="alt ai" style="margin-top:14px">ℹ️ Classificação: <strong id="tri-cl">—</strong></div>
+  <label style="display:flex;align-items:center;gap:9px;cursor:pointer;font-size:13px;padding:10px 0"><input type="checkbox" id="chkt" style="width:17px;height:17px;accent-color:var(--gn)"/> Confirmo que as informações tributárias foram verificadas.</label>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px"><button class="btn bt-s" onclick="gs(3)">← Voltar</button><button class="btn bt-p" onclick="goWF()">Iniciar Workflow →</button></div>
+</div>
+
+<div class="pg" id="page-5">
+  <div id="wf-r" style="display:none"><div class="sec"><div class="sec-h"><div class="sec-n" style="background:var(--gn)">✅</div><div class="sec-t">Fluxo REGULARIZAÇÃO — Bizagi ZREG</div></div>
+    <div class="wft">
+      <div class="wfs"><div class="wd acc">👤</div><div class="wi"><div class="wt">1. Usuário → identifica necessidade e abre chamado no Braservice</div><div class="wd2">Formulário espelho da NF com dados fiscais (IVA, NCM, CST, CFOP)</div><span class="wtag wtr">Usuário</span></div></div>
+      <div class="wfs"><div class="wd amb">💬</div><div class="wi"><div class="wt">2. Braservice → registra chamado, anexa NF e insere informações fiscais</div><div class="wd2">Chamado ZREG categorizado com todos os dados</div><span class="wtag wta">Braservice</span></div></div>
+      <div class="wfs"><div class="wd amb">💼</div><div class="wi"><div class="wt">3. Tributário → valida IVA via Braservice</div><div class="wd2">Se IVA correto (Sim) → gera RC via RPA no SAP. Se não → devolve ao Usuário via N6</div><span class="wtag wta">Tributário/Via Braservice</span></div></div>
+      <div class="wfs"><div class="wd acc">🤖</div><div class="wi"><div class="wt">4. SAP → gera RC via RPA → aprovação (Gerente/Controladoria/Coord.) → cria PC</div><div class="wd2">Aprovação sequencial. RC aprovada (Sim) → cria PC. Pedido aprovado (Sim) → informa Usuário</div><span class="wtag wta">SAP</span></div></div>
+      <div class="wfs"><div class="wd grn">✅</div><div class="wi"><div class="wt">5. Usuário → Recebe nº PO, faz MIGO e envia NF ao Fiscal</div><div class="wd2">Conclusão do processo ZREG</div><span class="wtag wtr">Conclusão</span></div></div>
+    </div>
+  </div></div>
+  <div id="wf-a" style="display:none"><div class="alt ar">⛔ <strong>ANOMALIA</strong> — Fluxo especial: Head da Área → Compliance → RH → Controladoria.</div></div>
+  <div class="sec" style="margin-top:16px"><div class="sec-h"><div class="sec-n" style="background:var(--mu)">📌</div><div class="sec-t">Resumo da Solicitação</div></div>
+    <div class="g2">
+      <div class="fl"><label>Classificação</label><input type="text" id="sc" readonly class="mono"/></div>
+      <div class="fl"><label>Protocolo</label><input type="text" id="sp2" readonly class="mono"/></div>
+      <div class="fl"><label>Solicitante</label><input type="text" id="ss" readonly/></div>
+      <div class="fl"><label>Área</label><input type="text" id="sa" readonly/></div>
+      <div class="fl"><label>Valor Total</label><input type="text" id="sv" readonly class="mono"/></div>
+      <div class="fl"><label>Fornecedor</label><input type="text" id="sfn" readonly/></div>
+    </div>
+  </div>
+  <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px">
+    <button class="btn bt-s" onclick="gs(4)">← Voltar</button>
+    <button class="btn bt-g" onclick="openM('ms')">🚀 Enviar para Aprovação</button>
+  </div>
+</div>
+
+</div><!-- fmain -->
+<div class="abar"><span class="abm" id="abm">Preencha a Governança para começar.</span><div style="display:flex;gap:8px"><button class="btn bt-s" onclick="clrF()">🗑 Limpar</button></div></div>
+<div class="mo" id="ms"><div class="mb"><h3>🚀 Confirmar envio?</h3><p>A RC será criada automaticamente pelo SAP/RPA após o envio. O workflow de aprovação será iniciado.</p><div class="mac"><button class="btn bt-s" onclick="cloM('ms')">Cancelar</button><button class="btn bt-g" onclick="subF()">Confirmar</button></div></div></div>
+<div class="mo" id="mok"><div class="mb"><h3>✅ Enviado com sucesso!</h3><p>Formulário registrado. O SAP/RPA criará a RC automaticamente.</p><p class="mono" id="mproto" style="font-size:12px;color:var(--ac);margin-top:-10px"></p><div class="mac"><button class="btn bt-p" onclick="cloM('mok');clrF()">Novo</button></div></div></div>
+</div><!-- view-form -->
+
+<!-- ═══ VIEW: FLUXO ZREG ═══ -->
+<!-- EXACT Bizagi layout. Pool=1340px. lbl=90px. 4 lanes:
+     L1 USUÁRIO    H=148 pool-Y=0    lbody-x=90
+     L2 BRASERVICE H=148 pool-Y=148
+     L3 TRIBUTÁRIO H=160 pool-Y=296
+     L4 SAP        H=210 pool-Y=456  total=666
+
+  NODE CENTERS (pool-relative x, pool-y):
+  L1: ST=(104,60)  N1=(194,52) N2=(342,52) INFO=(486,-10)
+      N10=(876,52) DA=(966,74) N11=(1094,52) N16=(1242,52) EN=(1276,60)
+  L2: N3=(342,220) N4=(490,220) N9=(876,220) N13=(1094,220) N15=(1242,220)
+  L3: N5=(490,349) DB=(578,376) N6=(582,423) IVA=(750,330)
+  L4: G1=(618,469) G2=(618,521) G3=(618,563)
+      N7=(490,597) N8=(618,625) N12=(1002,527) DC=(1086,563) N14=(1216,485)
+-->
+<div class="view" id="view-fluxo" style="display:flex;flex-direction:column;min-height:calc(100vh - 56px)" id="vfl">
+<div class="fctrl">
+  <button class="cb cb-n" onclick="fzPrev()">◀ Anterior</button>
+  <button class="cb cb-p" id="fzp" onclick="fzTog()">▶ Iniciar</button>
+  <button class="cb cb-n" onclick="fzNext()">Próximo ▶</button>
+  <button class="cb cb-ds" onclick="fzDemo(true)" title="Demo automático: todos os Sim">🎬 Demo Sim</button>
+  <button class="cb cb-dn" onclick="fzDemo(false)" title="Demo automático: todos os Não">🎬 Demo Não</button>
+  <span class="fctr" id="fctr">0/12</span>
+  <button class="cb cb-r" onclick="fzReset()">↺ Reiniciar</button>
+  <div class="fspd"><span>Vel:</span>
+    <button class="sp" data-v="2800" onclick="setSp(this)">Lenta</button>
+    <button class="sp on" data-v="1500" onclick="setSp(this)">Normal</button>
+    <button class="sp" data-v="600" onclick="setSp(this)">Rápida</button>
+  </div>
+</div>
+<div class="fibar">
+  <span class="ibn" id="ibn">—</span>
+  <span class="ibl" id="ibl">Pressione ▶ ou clique 🎬 Demo Sim / Demo Não para ver os dois caminhos automáticos.</span>
+  <span class="ibd">·</span>
+  <span class="ibr" id="ibr"></span>
+  <span class="ibd" id="ibd2" style="display:none">—</span>
+  <span class="ibx" id="ibx"></span>
+  <span class="demo-b" id="dbdg">● DEMO</span>
+  <span class="ibk"><kbd>←</kbd><kbd>→</kbd> <kbd>Space</kbd> <kbd>S</kbd>/<kbd>N</kbd> <kbd>Esc</kbd></span>
+</div>
+<div class="fcanv">
+<div class="fwrap">
+<div class="pool" id="pool">
+
+<!-- ══ L1: USUÁRIO (H=148, pool-Y=0) ══ -->
+<div class="lane lu" style="height:148px">
+  <div class="llbl"><span class="ico">👤</span><span class="nm">Usuário</span></div>
+  <div class="lbody">
+    <!-- ST: center=(104,60) left=90→lbody left=0, so left=104-90-14=0, top=60-14=46 -->
+    <div class="circ cs" id="nd-ST" style="left:0px;top:46px"></div>
+    <!-- N1: center=(194,52), w=128, h=68. left=194-90-64=40, top=52-34=18 -->
+    <div class="nd" id="nd-1" style="left:40px;top:18px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">01</span><span class="nl">Identifica a necessidade de solicitação de ZREG valor menor ou igual a R$1.500</span></div></div>
+    <!-- N2: center=(342,52) left=342-90-65=187, top=18 -->
+    <div class="nd" id="nd-2" style="left:187px;top:18px"><div class="bx" style="width:130px;min-height:68px"><span class="nn">02</span><span class="nl">Realiza abertura de chamado via Braservice</span></div></div>
+    <!-- INFO: center=(486,-10) left=486-90-60=336, top=-10-26=-36 (above lane) -->
+    <div class="nd nd-i" id="nd-2i" style="left:336px;top:-56px"><div class="bx" style="width:120px;min-height:50px"><span class="nl">Preencher o formulário padrão que será um espelho da NF e as infos da RC</span></div></div>
+    <!-- N10: center=(876,52) left=876-90-64=722, top=18 -->
+    <div class="nd" id="nd-10" style="left:722px;top:18px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">10</span><span class="nl">Acompanhar o fluxo de aprovação da RC no Braservice</span></div></div>
+    <!-- DA diamond RC aprovada: center=(966,74) left=966-90-30=846, top=74-30=44 -->
+    <div class="dmd" id="nd-DA" style="left:846px;top:44px"><div class="di"><span class="dt">RC<br>aprovada?</span></div></div>
+    <!-- N11 (RC=Não, direita): center=(1094,52) left=1094-90-64=940, top=18 -->
+    <div class="nd" id="nd-11" style="left:940px;top:18px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">11</span><span class="nl">Ajustar conforme devolutiva via Braservice</span></div></div>
+    <!-- N16: center=(1242,52) left=1242-90-64=1088, top=18 -->
+    <div class="nd" id="nd-16" style="left:1088px;top:18px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">16</span><span class="nl">Validar as informações e seguir com a MIGO e envio da NF para o fiscal realizar o lançamento</span></div></div>
+    <!-- EN: center=(1276,60) left=1276-90-14=1172, top=46 -->
+    <div class="circ ce" id="nd-EN" style="left:1172px;top:46px"></div>
+  </div>
+</div>
+
+<!-- ══ L2: BRASERVICE (H=148, pool-Y=148) ══ -->
+<div class="lane lb" style="height:148px">
+  <div class="llbl"><span class="ico">💬</span><span class="nm">Braservice</span></div>
+  <div class="lbody">
+    <!-- N3: center=(342,220)→lbody-y=220-148=72. left=187, top=72-34=38 -->
+    <div class="nd" id="nd-3" style="left:187px;top:38px"><div class="bx" style="width:130px;min-height:68px"><span class="nn">03</span><span class="nl">Registrar o chamado de solicitação de ZREG</span></div></div>
+    <!-- N4: center=(490,220)→lbody-y=72. left=490-90-65=335, top=38 -->
+    <div class="nd" id="nd-4" style="left:335px;top:38px"><div class="bx" style="width:130px;min-height:68px"><span class="nn">04</span><span class="nl">Anexar a NF no chamado e inserir as informações fiscais</span></div></div>
+    <!-- N9: center=(876,220) left=722, top=38 -->
+    <div class="nd" id="nd-9" style="left:722px;top:38px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">09</span><span class="nl">Registro do número da requisição de compras e atualização do status</span></div></div>
+    <!-- N13: center=(1094,220) left=940, top=38 -->
+    <div class="nd" id="nd-13" style="left:940px;top:38px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">13</span><span class="nl">Devolver ao usuário via Braservice mensagem automática que o PC ainda não foi aprovado</span></div></div>
+    <!-- N15: center=(1242,220) left=1088, top=38 -->
+    <div class="nd" id="nd-15" style="left:1088px;top:38px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">15</span><span class="nl">Devolver ao usuário no chamado o número do PO</span></div></div>
+  </div>
+</div>
+
+<!-- ══ L3: TRIBUTÁRIO/VIA BRASERVICE (H=160, pool-Y=296) ══ -->
+<div class="lane lt" style="height:160px">
+  <div class="llbl"><span class="ico">💼</span><span class="nm" style="font-size:7px">Tributário/<br>Via Braservice</span></div>
+  <div class="lbody">
+    <!-- N5: center=(490,349)→lbody-y=349-296=53. left=335, top=53-34=19 -->
+    <div class="nd" id="nd-5" style="left:335px;top:19px"><div class="bx" style="width:128px;min-height:68px"><span class="nn">05</span><span class="nl">Receber o chamado e validar o IVA</span></div></div>
+    <!-- DB diamond IVA: center=(578,376)→lbody-y=80. left=578-90-30=458, top=80-30=50 -->
+    <div class="dmd" id="nd-DB" style="left:458px;top:50px"><div class="di"><span class="dt">IVA<br>correto?</span></div></div>
+    <!-- N6 (IVA=Não, direita/baixo): center=(582,423)→lbody-y=127. left=458, top=127-31=96 -->
+    <div class="nd" id="nd-6" style="left:456px;top:96px"><div class="bx" style="width:128px;min-height:62px"><span class="nn">06</span><span class="nl">Retornar ao usuário via chamado Braservice para que os ajustes sejam realizados</span></div></div>
+    <!-- IVA info: center=(750,330)→lbody-y=34. left=750-90-56=604, top=34-26=8 -->
+    <div class="nd nd-i" id="nd-iva" style="left:604px;top:8px"><div class="bx" style="width:112px;min-height:50px"><span class="nl">Informar ao usuário o IVA correto para ajustes</span></div></div>
+  </div>
+</div>
+
+<!-- ══ L4: SAP (H=210, pool-Y=456) ══ -->
+<div class="lane ls" style="height:210px">
+  <div class="llbl"><span class="ico">🤖</span><span class="nm">SAP</span></div>
+  <div class="lbody">
+    <!-- Approvers: lbody-y = pool-y - 456 -->
+    <!-- G1: center=(618,469)→lbody-y=13. left=618-90-44=484, top=13-17=−4 → top=0 -->
+    <div class="nd nd-i" id="nd-g1" style="left:484px;top:2px"><div class="bx" style="width:88px;height:34px"><span class="nl" style="font-size:8.5px">Gerente da área</span></div></div>
+    <!-- G2: center=(618,521)→lbody-y=65. top=65-17=48 -->
+    <div class="nd nd-i" id="nd-g2" style="left:484px;top:48px"><div class="bx" style="width:88px;height:34px"><span class="nl" style="font-size:8.5px">Controladoria</span></div></div>
+    <!-- G3: center=(618,563)→lbody-y=107. top=107-17=90 -->
+    <div class="nd nd-i" id="nd-g3" style="left:484px;top:90px"><div class="bx" style="width:88px;height:34px"><span class="nl" style="font-size:8.5px">Coordenador da área</span></div></div>
+    <!-- N7: center=(490,597)→lbody-y=141. left=335, top=141-34=107 -->
+    <div class="nd" id="nd-7" style="left:335px;top:107px"><div class="bx" style="width:130px;min-height:68px"><span class="nn">07</span><span class="nl">Gerar a requisição de compra via RPA no SAP</span></div></div>
+    <!-- N8: center=(618,625)→lbody-y=169. left=484, top=169-29=140 -->
+    <div class="nd" id="nd-8" style="left:484px;top:140px"><div class="bx" style="width:112px;min-height:58px"><span class="nn">08</span><span class="nl">Aprovar RC</span></div></div>
+    <!-- N12: center=(1002,527)→lbody-y=71. left=1002-90-55=857, top=71-31=40 -->
+    <div class="nd" id="nd-12" style="left:857px;top:40px"><div class="bx" style="width:110px;min-height:62px"><span class="nn">12</span><span class="nl">Criar o PC no SAP</span></div></div>
+    <!-- DC diamond Pedido aprovado: center=(1086,563)→lbody-y=107. left=1086-90-30=966, top=107-30=77 -->
+    <div class="dmd" id="nd-DC" style="left:966px;top:77px"><div class="di"><span class="dt">Pedido<br>aprovado?</span></div></div>
+    <!-- N14 (PC=Sim, direita): center=(1216,485)→lbody-y=29. left=1216-90-66=1060, top=29-34=−5 → top=0 -->
+    <div class="nd" id="nd-14" style="left:1060px;top:2px"><div class="bx" style="width:132px;min-height:68px"><span class="nn">14</span><span class="nl">Informar ao usuário o número do pedido e data da aprovação</span></div></div>
+  </div>
+</div>
+
+</div><!-- pool -->
+
+<!-- ════════════════════════════════════════════════════════
+  SVG ARROWS — Exact Bizagi connections
+  All coordinates pool-relative (include the 90px lbl offset already embedded in node centers above)
+  
+  CONNECTIONS:
+  ST→1  h  (104,60)→(130,52)
+  1→2   h  (258,52)→(277,52)
+  2→2i  dashed up  (342,18)→(342,-6)
+  2→3   down cross  (342,86)→(342,204)   [L1→L2]
+  3→4   h  (407,220)→(425,220)
+  4→5   down cross  (490,254)→(490,319)  [L2→L3]
+  5→DB  right-then  (553,349)→(558,376)
+  DB Não→IVA info: right (608,376)→(694,330) 
+  DB Não→N6 bottom: (578,406)→(578,427) [N6 via diamond bottom]  
+  Actually Bizagi: IVA Não goes RIGHT to N6. N6 has red arrow BACK to N4.
+  So: DB right→N6: (608,376)→(644,423)  [diagonal or right+down]
+  N6 left→N4 right: red line (456,423)→(400,220) [cross-lane up, RED]
+  DB Sim DOWN→N7: (578,406)→(578,456)→(490,456)→(490,563)
+  N7→N8: right (555,597)→(574,625)
+  N7→G1,G2,G3 dashed
+  N8→N9: right cross up (674,625)→(876,625)→(876,254)  [L4→L2]
+  N9→N10: up cross (876,254)→(876,86)  [L2→L1]
+  N10→DA: h (940,52)→(956,74) 
+  DA Não RIGHT→N11: (996,74)→(1010,52)→(1030,52)
+  DA Sim DOWN→N12: (966,104)→(966,456)→(1002,456)→(1002,509)
+  N12→DC: right (967,527)→(966,563)
+  DC Sim RIGHT→N14: (1116,563)→(1150,563)→(1150,485)→(1192,485)
+  DC Não UP→N13: (1086,547)→(1086,456)→(1094,456)→(1094,254)  [L4→L2]
+  N13→N15: h (1094,220)→(1088,220) [actually both at same X≈1094,1242]  wait
+  Actually N13 center=(1094,220), N15 center=(1242,220) so:
+  N13→N15: (1158,220)→(1178,220)
+  N15→N16: up cross (1242,200)→(1242,86)  [L2→L1]
+  N11→N16: h (1068,52)→(1088,52)
+  N16→EN: h (1252,52)→(1262,60) [→END]
+
+════════════════════════════════════════════════════════ -->
+<svg id="fsvg" style="position:absolute;top:0;left:0;width:1340px;height:680px;pointer-events:none;overflow:visible;z-index:30">
+<defs>
+  <marker id="mg"  markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="#1a2240"/></marker>
+  <marker id="mb"  markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="var(--ac)"/></marker>
+  <marker id="mgn" markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="rgba(34,197,94,.5)"/></marker>
+  <marker id="mr"  markerWidth="7" markerHeight="7" refX="5.5" refY="3" orient="auto"><path d="M0,0 L0,6 L7,3z" fill="var(--rd)"/></marker>
+</defs>
+
+<!-- L1 horizontal -->
+<path id="p-s1"   class="fp" d="M117,60 L130,52"         marker-end="url(#mg)"/>
+<path id="p-12"   class="fp" d="M251,52 L277,52"          marker-end="url(#mg)"/>
+<!-- N2→info dashed up -->
+<path id="p-22i"  class="fp d" d="M342,18 L342,-6"        marker-end="url(#mg)"/>
+<!-- N10→DA -->
+<path id="p-10a"  class="fp" d="M850,52 L862,74"          marker-end="url(#mg)"/>
+<!-- DA Não (right)→N11 -->
+<path id="p-an11" class="fp" d="M996,74 L1002,52 L1030,52" marker-end="url(#mg)"/>
+<text class="fe fe-n" x="996" y="46">Não</text>
+<!-- N11→N16 -->
+<path id="p-1116" class="fp" d="M1068,52 L1088,52"        marker-end="url(#mg)"/>
+<!-- N16→END -->
+<path id="p-16e"  class="fp" d="M1216,52 L1216,44 L1262,56" marker-end="url(#mg)"/>
+
+<!-- L2 horizontal -->
+<path id="p-34"   class="fp" d="M317,220 L317,220 M407,220 L425,220" marker-end="url(#mg)"/>
+<!-- N13→N15 -->
+<path id="p-1315" class="fp" d="M1094,220 L1158,220 M1178,220 L1218,220" marker-end="url(#mg)"/>
+
+<!-- CROSS L1→L2: N2 bottom→N3 top (straight down) -->
+<path id="p-23"   class="fp" d="M342,86 L342,200"         marker-end="url(#mg)"/>
+<!-- N3→N4 -->
+<path id="p-3-4"  class="fp" d="M407,220 L425,220"        marker-end="url(#mg)"/>
+<!-- CROSS L2→L3: N4 bottom→N5 top -->
+<path id="p-45"   class="fp" d="M490,254 L490,319"        marker-end="url(#mg)"/>
+
+<!-- L3: N5→DB (right then angle) -->
+<path id="p-5b"   class="fp" d="M553,349 L553,376 L548,376" marker-end="url(#mg)"/>
+
+<!-- DB Não: goes RIGHT to info box, then down to N6 -->
+<path id="p-biva" class="fp d" d="M608,376 L648,376 L648,330 L694,330"  marker-end="url(#mg)"/>
+<text class="fe fe-n" x="612" y="370">Não</text>
+<!-- DB continues down to N6 (Não path) -->
+<path id="p-b6"   class="fp" d="M578,406 L578,427"        marker-end="url(#mg)"/>
+<!-- N6 left→N4 right: RED loop back (Bizagi red arrow!) -->
+<path id="p-64"   class="fp warn d" d="M456,423 L400,423 L400,220 M400,220 L400,220" marker-end="url(#mr)"/>
+<!-- extend the red arrow to actually reach N4 right edge -->
+<path id="p-64b"  class="fp warn d" d="M456,423 L420,423 L420,220 L415,220" marker-end="url(#mr)"/>
+
+<!-- DB Sim DOWN→N7 (cross L3→L4) -->
+<path id="p-b7"   class="fp" d="M578,406 L578,456 L490,456 L490,563" marker-end="url(#mg)"/>
+<text class="fe fe-s" x="584" y="432">Sim</text>
+
+<!-- L4: N7→approvers (dashed) -->
+<path id="p-7g1"  class="fp d" d="M465,575 L572,486"     marker-end="url(#mg)"/>
+<path id="p-7g2"  class="fp d" d="M465,590 L572,533"     marker-end="url(#mg)"/>
+<path id="p-7g3"  class="fp d" d="M465,605 L572,575"     marker-end="url(#mg)"/>
+<!-- N7 right→N8 (right then down) -->
+<path id="p-78"   class="fp" d="M555,597 L618,597 L618,613" marker-end="url(#mg)"/>
+<!-- N8 right→N9 cross L4→L2 (big U-shape going right then up) -->
+<path id="p-89"   class="fp" d="M674,625 L876,625 L876,254" marker-end="url(#mg)"/>
+<!-- N9 top→N10 bottom cross L2→L1 -->
+<path id="p-910"  class="fp" d="M876,200 L876,86"         marker-end="url(#mg)"/>
+
+<!-- DA Sim DOWN→N12 cross L1→L4 -->
+<path id="p-a12"  class="fp" d="M966,104 L966,456 L1002,456 L1002,509" marker-end="url(#mg)"/>
+<text class="fe fe-s" x="972" y="280">Sim</text>
+
+<!-- N12→DC -->
+<path id="p-12c"  class="fp" d="M967,527 L966,547"        marker-end="url(#mg)"/>
+
+<!-- DC Sim RIGHT→N14 (right then up) -->
+<path id="p-cs14" class="fp" d="M1116,563 L1170,563 L1170,485 L1192,485" marker-end="url(#mg)"/>
+<text class="fe fe-s" x="1118" y="558">Sim</text>
+
+<!-- DC Não UP→N13 cross L4→L2 -->
+<path id="p-cn13" class="fp warn" d="M1086,547 L1086,456 L1094,456 L1094,254" marker-end="url(#mr)"/>
+<text class="fe fe-n" x="1090" y="390">Não</text>
+
+<!-- N14 up→N15 cross L4→L2 (up) -->
+<path id="p-1415" class="fp" d="M1216,455 L1216,420 L1242,420 L1242,254" marker-end="url(#mg)"/>
+
+<!-- N15 up→N16 cross L2→L1 -->
+<path id="p-1516" class="fp" d="M1242,200 L1242,86"       marker-end="url(#mg)"/>
+
+</svg>
+
+</div><!-- fwrap -->
+</div><!-- fcanv -->
+</div><!-- view-fluxo -->
+
+<!-- ═══ DECISION PANEL ═══ -->
+<div id="dpan"><div class="dp-tag">◆ PONTO DE DECISÃO</div><div class="dp-q" id="dpq">–</div><div class="dp-sub" id="dpsub"></div><div class="dp-row"><button class="dp-s" onclick="fzDec('sim')">✓ Sim</button><button class="dp-n" onclick="fzDec('nao')">✗ Não</button></div></div>
+
+<!-- ═══ DEMO OVERLAY ═══ -->
+<div id="dov"><div class="dov-hd" id="dov-hd">🎬 Demo</div><div id="dov-its"></div></div>
+
+<div id="tst"></div>
+<div id="fin"><div class="fin-bx"><div class="fin-ico" id="fini">🎉</div><div class="fin-ttl" id="fint">Fluxo Concluído!</div><div class="fin-sub" id="fins">Processo percorrido com sucesso.</div><div class="fin-bts"><button class="fb fb-g" onclick="fzReset();$('fin').classList.remove('open')">↺ Reiniciar</button><button class="fb fb-v" onclick="fzDemo(true)">🎬 Demo Sim</button><button class="fb fb-r" onclick="fzDemo(false)">🎬 Demo Não</button></div></div></div>
+
+<!-- ═══ VIEW: DASHBOARD ═══ -->
+<div class="view" id="view-dash">
+<div class="dash">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;flex-wrap:wrap;gap:10px">
+    <div><div style="font-size:18px;font-weight:800">Dashboard · Métricas ZREG</div><div style="font-size:12px;color:var(--mu)">Dados salvos localmente no navegador do apresentador</div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn bt-s" onclick="dLoad()" style="padding:7px 14px;font-size:12px">↻ Atualizar</button>
+      <button class="btn bt-s" onclick="dSample()" style="padding:7px 14px;font-size:12px">+ Dados de Exemplo</button>
+      <button class="btn" style="background:var(--rdg);border:1px solid var(--rd);color:var(--rd);padding:7px 14px;font-size:12px" onclick="dClear()">🗑 Limpar</button>
+    </div>
+  </div>
+
+  <div class="kg">
+    <div class="kc"><div class="kl">📋 Total de Requisições</div><div class="kv" id="kv-t" style="color:var(--ac)">0</div><div class="ks">Todas as solicitações</div></div>
+    <div class="kc"><div class="kl">💰 Valor Total (R$)</div><div class="kv" id="kv-v" style="color:var(--gn)">0</div><div class="ks">Soma dos valores</div></div>
+    <div class="kc"><div class="kl">✅ Regularizações</div><div class="kv" id="kv-r" style="color:var(--gn)">0</div><div class="ks" id="ks-r">0% do total</div></div>
+    <div class="kc"><div class="kl">⛔ Anomalias</div><div class="kv" id="kv-a" style="color:var(--rd)">0</div><div class="ks" id="ks-a">0% do total</div></div>
+  </div>
+
+  <div class="cg">
+    <div class="cc">
+      <div class="ct">Regularização vs Anomalia <span class="cs">Proporção</span></div>
+      <div class="dnut">
+        <svg width="120" height="120" viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="#1e2536" stroke-width="18"/>
+          <circle id="dr-r" cx="60" cy="60" r="46" fill="none" stroke="var(--gn)" stroke-width="18" stroke-dasharray="0 289" stroke-dashoffset="72" style="transition:stroke-dasharray .6s ease" transform="rotate(-90 60 60)"/>
+          <circle id="dr-a" cx="60" cy="60" r="46" fill="none" stroke="var(--rd)" stroke-width="18" stroke-dasharray="0 289" style="transition:stroke-dasharray .6s ease;transition-delay:.1s" transform="rotate(-90 60 60)"/>
+          <text x="60" y="56" text-anchor="middle" fill="var(--tx)" font-size="17" font-weight="800" id="dr-pct">0%</text>
+          <text x="60" y="70" text-anchor="middle" fill="var(--mu)" font-size="9">Reg.</text>
+        </svg>
+        <div class="dleg">
+          <div class="dli"><div class="dldo" style="background:var(--gn)"></div><span>Regularização</span><span class="dlp" id="dl-r">0</span></div>
+          <div class="dli"><div class="dldo" style="background:var(--rd)"></div><span>Anomalia</span><span class="dlp" id="dl-a">0</span></div>
+          <div class="dli"><div class="dldo" style="background:var(--ac)"></div><span>Total</span><span class="dlp" id="dl-t">0</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="ct">Por Área Requisitante <span class="cs">Top 6</span></div>
+      <div class="bw" id="bars-area"></div>
+    </div>
+  </div>
+
+  <div class="tc2">
+    <div class="tt"><span>Últimas Requisições</span><span style="font-size:11px;color:var(--mu);font-weight:400" id="tbl-cnt">0 registros</span></div>
+    <div style="overflow-x:auto">
+      <table class="dt2">
+        <thead><tr><th>Protocolo</th><th>Data</th><th>Solicitante</th><th>Área</th><th>Fornecedor</th><th>Valor (R$)</th><th>Classificação</th><th>Status</th></tr></thead>
+        <tbody id="dtbody"></tbody>
+      </table>
+    </div>
+    <div class="nd3" id="nd3">Nenhuma requisição registrada. Preencha o formulário para começar.</div>
+  </div>
+
+  <div class="aws-note">
+    <div style="font-size:13px;font-weight:800;color:var(--vi);margin-bottom:10px">☁️ Próximo Passo — Integração AWS</div>
+    <div style="font-size:12px;color:var(--mu);line-height:1.8">
+      Os dados atualmente são salvos no <strong style="color:var(--tx)">localStorage</strong> do navegador.<br>
+      A estrutura AWS prevista utiliza: <strong style="color:var(--vi)">API Gateway → Lambda → DynamoDB</strong><br>
+      Benefícios: persistência multi-usuário · notificações automáticas · relatórios em tempo real · workflow automatizado completo
+    </div>
+  </div>
+</div>
+</div><!-- view-dash -->
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+
+/* ── NAV ── */
+function sv(v){
+  document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(e=>e.classList.remove('on'));
+  $('view-'+v).classList.add('on');
+  $('nav-'+v).classList.add('on');
+  if(v==='dash') dLoad();
+}
+
+/* ── CLOCK ── */
+setInterval(()=>{
+  const s=new Date().toLocaleString('pt-BR');
+  $('ld').textContent=s;
+  const d=$('cap-dt'); if(d) d.value=s;
+},1000);
+
+/* ── MOCK DATA ── */
+const DB={
+  users:[{sap:'U001',nome:'Ana Silva',email:'ana@bracell.com',area:'Operações Industriais'},
+         {sap:'U002',nome:'Carlos Mendes',email:'carlos@bracell.com',area:'Manutenção'},
+         {sap:'U003',nome:'Fernanda Costa',email:'fernanda@bracell.com',area:'Engenharia'},
+         {sap:'U004',nome:'Roberto Alves',email:'roberto@bracell.com',area:'Compras'}],
+  ccs:[{cc:'1000',den:'Produção LP',g:'João Alves',d:'Marcos Rocha'},
+       {cc:'2000',den:'Manutenção Industrial',g:'Maria Lima',d:'Sonia Pereira'},
+       {cc:'3000',den:'Administrativo',g:'Pedro Souza',d:'Carla Nunes'}],
+  forns:[{cnpj:'12.345.678/0001-99',sap:'F001',nome:'Distribuidora Alfa Ltda'},
+         {cnpj:'98.765.432/0001-11',sap:'F002',nome:'Serviços Beta S.A.'},
+         {cnpj:'55.444.333/0001-22',sap:'F003',nome:'Industrial Gama Eireli'}],
+  conds:[{c:'Z000',d:'À Vista'},{c:'Z030',d:'30 dias'},{c:'Z060',d:'60 dias'}],
+};
+
+(()=>{
+  const fill=(id,data,fn)=>{const s=$(id);if(!s)return;data.forEach(x=>{const o=document.createElement('option');const r=fn(x);o.value=r.v;o.textContent=r.l;s.appendChild(o);});};
+  fill('sel-s',DB.users,u=>({v:u.sap,l:u.sap+' – '+u.nome}));
+  fill('sel-c',DB.ccs,  c=>({v:c.cc, l:c.cc+' – '+c.den}));
+  fill('sel-f',DB.forns,f=>({v:f.cnpj,l:f.cnpj+' – '+f.nome}));
+  fill('sel-cp',DB.conds,c=>({v:c.c, l:c.c+' – '+c.d}));
+})();
+
+const FS={govDone:false,cls:null,tribDone:false};
+
+function sR(id,v,el){$(id).value=v;el.parentElement.querySelectorAll('.rb').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');}
+function onS(){const u=DB.users.find(x=>x.sap===$('sel-s').value);if(!u)return;$('s-em').value=u.email;$('s-ar').value=u.area;}
+function onC(){const c=DB.ccs.find(x=>x.cc===$('sel-c').value);if(!c)return;$('c-g').value=c.g;$('c-d').value=c.d;}
+function onF(){const f=DB.forns.find(x=>x.cnpj===$('sel-f').value);if(!f)return;$('f-sp').value=f.sap;$('f-nm').value=f.nome;}
+
+function calcG(){
+  const q=id=>$(id).value;
+  if(!q('q1')||!q('q2')||!q('q3')||!q('q4')){setAb('⚠️ Responda todas as questões.',true);return;}
+  const isR=q('q1')==='sim'&&q('q2')==='sim'&&q('q3')==='sim';
+  FS.cls=isR?'reg':'ano'; FS.govDone=true;
+  const r=$('govr'); r.style.display='block'; r.className='govr '+(isR?'reg':'ano');
+  $('gbadge').textContent=isR?'✅ REGULARIZAÇÃO':'⛔ ANOMALIA';
+  $('gh4').textContent=isR?'Classificado como REGULARIZAÇÃO':'Classificado como ANOMALIA';
+  $('gp').textContent=isR?'Critérios 4.1.4 atendidos. SAP/RPA criará a RC automaticamente.':'Fluxo especial: Head → Compliance → RH → Controladoria.';
+  $('btn-ng').style.display='inline-flex';
+  ['cap-cl','tri-cl'].forEach(id=>{const e=$(id);if(e)e.textContent=isR?'✅ REGULARIZAÇÃO':'⛔ ANOMALIA';});
+  mStp(1,'done'); setAb(isR?'✅ REGULARIZAÇÃO — Avance para a Capa.':'⛔ ANOMALIA — Registre o caso.');
+}
+
+function gs(n){
+  if(n>1&&!FS.govDone){setAb('⚠️ Calcule a Governança primeiro.',true);return;}
+  if(n===5&&!FS.tribDone){setAb('⚠️ Confirme a Tributação.',true);return;}
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('active'));
+  $('page-'+n).classList.add('active');
+  document.querySelectorAll('.stp').forEach(s=>{const sn=+s.dataset.step;s.classList.remove('active','locked');if(sn===n)s.classList.add('active');else if(sn>n&&!FS.govDone)s.classList.add('locked');});
+}
+function mStp(n,c){const s=document.querySelector('.stp[data-step="'+n+'"]');if(s){s.classList.remove('active','done','locked');s.classList.add(c);}}
+function goWF(){
+  if(!$('chkt').checked){setAb('⚠️ Confirme a Tributação.',true);return;}
+  FS.tribDone=true; mStp(4,'done');
+  $('wf-r').style.display=FS.cls==='reg'?'block':'none';
+  $('wf-a').style.display=FS.cls==='ano'?'block':'none';
+  $('sc').value=FS.cls==='reg'?'REGULARIZAÇÃO':'ANOMALIA';
+  const p='RC-ZREG-'+Date.now(); $('sp2').value=p;
+  const u=DB.users.find(x=>x.sap===$('sel-s').value)||{};
+  $('ss').value=u.nome||''; $('sa').value=u.area||'';
+  const f=DB.forns.find(x=>x.cnpj===$('sel-f').value)||{};
+  $('sfn').value=f.nome||'';
+  const v=parseFloat($('vt').value)||0; $('sv').value='R$ '+v.toFixed(2).replace('.',',');
+  gs(5);
+}
+function cT(){
+  const g=id=>parseFloat($(id)?.value)||0;
+  const b=g('t-vu')*g('t-qt'),t=(g('t-ic')+g('t-pi')+g('t-co')+g('t-ip'))/100,l=b*(1-t);
+  $('t-vb').value='R$ '+b.toFixed(2).replace('.',',');
+  $('t-iv').value=(t*100).toFixed(2)+'%';
+  $('t-vl').value='R$ '+l.toFixed(2).replace('.',',');
+}
+function swT(id,el){const b=el.closest('.tbar');b.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');b.parentElement.querySelectorAll('.tp').forEach(p=>p.classList.remove('active'));$(id).classList.add('active');}
+function rc(inp){const row=inp.closest('tr');const ins=row.querySelectorAll('input[type=number]');const t=row.querySelector('input[readonly]');if(t)t.value='R$'+((parseFloat(ins[0]?.value)||0)*(parseFloat(ins[1]?.value)||0)).toFixed(2).replace('.',',');}
+function ar(p){const t=$(p==='m'?'mt':'st'),n=t.rows.length+1,tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td><input type=text/></td><td><input type=text readonly/></td><td><input type=text readonly style=width:50px/></td><td><input type=number style=width:70px oninput=rc(this)/></td><td><input type=number step=0.01 oninput=rc(this)/></td><td><input type=text readonly class=mono/></td><td><button class="btn bt-s" style="padding:3px 7px;font-size:11px" onclick=rr(this)>✕</button></td>';t.appendChild(tr);}
+function rr(btn){btn.closest('tr').remove();}
+function openM(id){$(id).classList.add('open');}
+function cloM(id){$(id).classList.remove('open');}
+function setAb(m,e=false){$('abm').textContent=m;$('abm').style.color=e?'var(--rd)':'var(--mu)';}
+function clrF(){if(!confirm('Limpar?'))return;location.reload();}
+
+function subF(){
+  cloM('ms');
+  const proto='RC-ZREG-'+Date.now();
+  $('mproto').textContent='Protocolo: '+proto;
+  openM('mok'); mStp(5,'done');
+  const u=DB.users.find(x=>x.sap===$('sel-s').value)||{};
+  const f=DB.forns.find(x=>x.cnpj===$('sel-f').value)||{};
+  const rec={proto,dt:new Date().toLocaleString('pt-BR'),sol:u.nome||'—',area:u.area||'—',forn:f.nome||'—',valor:parseFloat($('vt').value)||0,cls:FS.cls==='reg'?'REGULARIZAÇÃO':'ANOMALIA',status:'Enviado'};
+  try{const a=JSON.parse(localStorage.getItem('zreg_rqs')||'[]');a.unshift(rec);localStorage.setItem('zreg_rqs',JSON.stringify(a));}catch(e){}
+}
+
+/* ══════════════════════════════════════════
+   FLUXO ENGINE
+══════════════════════════════════════════ */
+const STEPS=[
+  {id:'ST',  lbl:'Início',                               lane:'',               col:'var(--gn)',  desc:''},
+  {id:'1',   lbl:'01 · Identifica necessidade ZREG ≤ R$1.500', lane:'Usuário',  col:'var(--ac)', desc:'O Usuário percebe que realizou compra emergencial sem envolver Suprimentos. Valor ≤ R$ 1.500. Deve iniciar ZREG.'},
+  {id:'2',   lbl:'02 · Realiza abertura de chamado via Braservice', lane:'Usuário', col:'var(--ac)', desc:'Abre chamado no Braservice com formulário padrão espelho da NF.'},
+  {id:'2i',  lbl:'ℹ Preencher formulário espelho da NF', lane:'Usuário',        col:'var(--am)', desc:'Formulário deve ser espelho da Nota Fiscal com todos os dados fiscais e da RC.',info:true},
+  {id:'3',   lbl:'03 · Registrar chamado de solicitação ZREG', lane:'Braservice', col:'var(--am)', desc:'Braservice registra e categoriza o chamado como ZREG.'},
+  {id:'4',   lbl:'04 · Anexar NF e inserir informações fiscais', lane:'Braservice', col:'var(--am)', desc:'NF é anexada ao chamado com dados fiscais: NCM, CST, CFOP e IVA.'},
+  {id:'5',   lbl:'05 · Receber chamado e validar o IVA', lane:'Tributário/Via Braservice', col:'var(--gn)', desc:'Tributário recebe o chamado e verifica se o IVA está correto conforme legislação.'},
+  {id:'DB',  lbl:'◆ IVA correto?', lane:'Decisão', col:'var(--am)', desc:'O IVA informado na NF está correto?',
+   dec:true, q:'O IVA informado na Nota Fiscal está correto?', sub:'Sim → gera RC via RPA no SAP. Não → retorna ao Usuário para correção (seta vermelha).',
+   sim:['7','8','9','10','DA'], nao:['iva','6']},
+  {id:'iva', lbl:'ℹ Informar IVA correto para ajustes', lane:'Tributário', col:'var(--am)', desc:'Tributário informa o IVA correto ao Usuário.',info:true},
+  {id:'6',   lbl:'06 · Retornar ao usuário via Braservice para ajustes', lane:'Tributário/Via Braservice', col:'var(--gn)', desc:'Chamado devolvido via Braservice. Usuário corrige e reencaminha (retorna ao passo 4).'},
+  {id:'7',   lbl:'07 · Gerar RC via RPA no SAP', lane:'SAP', col:'var(--vi)', desc:'Com IVA validado, RPA gera automaticamente a Requisição de Compra no SAP (ME51N).'},
+  {id:'8',   lbl:'08 · Aprovar RC (Gerente / Controladoria / Coordenador)', lane:'SAP', col:'var(--vi)', desc:'RC passa pelo fluxo de aprovações: Gerente da Área → Controladoria → Coordenador.'},
+  {id:'9',   lbl:'09 · Registro do nº da RC e atualização do status', lane:'Braservice', col:'var(--am)', desc:'Braservice registra nº da RC gerada no SAP e atualiza status do chamado.'},
+  {id:'10',  lbl:'10 · Acompanhar fluxo de aprovação da RC', lane:'Usuário', col:'var(--ac)', desc:'Usuário acompanha aprovação da RC em tempo real pelo Braservice.'},
+  {id:'DA',  lbl:'◆ RC aprovada?', lane:'Decisão', col:'var(--am)', desc:'A RC foi aprovada por todos os gestores no SAP?',
+   dec:true, q:'A RC foi aprovada no SAP?', sub:'Sim → cria PC no SAP. Não → Usuário ajusta conforme devolutiva.',
+   sim:['12','DC'], nao:['11']},
+  {id:'11',  lbl:'11 · Ajustar conforme devolutiva via Braservice', lane:'Usuário', col:'var(--ac)', desc:'Usuário recebe devolutiva e realiza ajustes necessários antes de reencaminhar.'},
+  {id:'12',  lbl:'12 · Criar o PC no SAP', lane:'SAP', col:'var(--vi)', desc:'PC criado automaticamente no SAP após aprovação da RC.'},
+  {id:'DC',  lbl:'◆ Pedido aprovado?', lane:'Decisão', col:'var(--am)', desc:'O Pedido de Compra foi aprovado?',
+   dec:true, q:'O Pedido de Compra (PC) foi aprovado no SAP?', sub:'Sim → informa usuário (N14→N15→N16). Não → devolve via Braservice (N13→N15→N16).',
+   sim:['14','15','16','EN'], nao:['13','15','16','EN']},
+  {id:'14',  lbl:'14 · Informar nº do pedido e data de aprovação', lane:'SAP', col:'var(--vi)', desc:'SAP informa ao Usuário o número do PO e data de aprovação via Braservice.'},
+  {id:'13',  lbl:'13 · Devolver: PC ainda não foi aprovado', lane:'Braservice', col:'var(--am)', desc:'Braservice envia mensagem automática: PC pendente de aprovação.'},
+  {id:'15',  lbl:'15 · Devolver ao usuário o número do PO', lane:'Braservice', col:'var(--am)', desc:'Braservice registra o número do PO no chamado para rastreabilidade.'},
+  {id:'16',  lbl:'16 · MIGO e envio da NF ao Fiscal', lane:'Usuário', col:'var(--ac)', desc:'Etapa final: Usuário valida dados, faz MIGO no SAP e encaminha NF ao Fiscal para lançamento.'},
+  {id:'EN',  lbl:'Processo Concluído', lane:'', col:'var(--rd)', desc:''},
+];
+
+const SEQ_MAIN=['ST','1','2','2i','3','4','5','DB','7','8','9','10','DA','12','DC','14','15','16','EN'];
+/* Path to light when entering a step */
+const PMAP={
+  '1':'p-s1','2':'p-12','2i':'p-22i','3':'p-23','4':'p-3-4',
+  '5':'p-45','DB':'p-5b','iva':'p-biva','6':'p-b6',
+  '7':'p-b7','8':'p-78','9':'p-89','10':'p-910',
+  'DA':'p-10a','11':'p-an11','12':'p-a12','DC':'p-12c',
+  '14':'p-cs14','13':'p-cn13','15':'p-1315','16':'p-1516','EN':'p-16e',
+};
+const WARNP={'6':'p-64b'};  /* extra warn path to light */
+const ELMAP={ST:'nd-ST',EN:'nd-EN',DB:'nd-DB',DA:'nd-DA',DC:'nd-DC','2i':'nd-2i',iva:'nd-iva',g1:'nd-g1',g2:'nd-g2',g3:'nd-g3'};
+const elId=id=>ELMAP[id]||('nd-'+id);
+const COUNTABLE=['1','2','3','4','5','6','7','8','9','10','11','12','13','14','15','16'];
+
+let seq=[...SEQ_MAIN],cur=-1,doneSet=new Set(),playing=false,spd=1500,pending=null,tmr=null;
+let demoMode=false,demoAuto=null; /* demoAuto: {DB:sim/nao, DA:sim/nao, DC:sim/nao} */
+
+function fzAct(id){const e=$(elId(id));if(e){e.classList.remove('done');e.classList.add('act');}}
+function fzDone2(id){const e=$(elId(id));if(e){e.classList.remove('act');e.classList.add('done');}doneSet.add(id);}
+function fzDeact(id){const e=$(elId(id));if(e)e.classList.remove('act','done');doneSet.delete(id);}
+
+function lightPaths(){
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('lit','donep','warn'));
+  /* re-apply warn to fixed warn paths */
+  ['p-64b','p-cn13'].forEach(pid=>{const p=$(pid);if(p)p.classList.add('warn');});
+  for(let i=1;i<cur;i++){const pid=PMAP[seq[i]];if(pid){const p=$(pid);if(p)p.classList.add('donep');}}
+  if(cur>0){const pid=PMAP[seq[cur]];if(pid){const p=$(pid);if(p)p.classList.add('lit');}}
+  if(cur>0&&seq[cur]==='6'){const p=$('p-64b');if(p)p.classList.add('lit');}
+}
+
+function fzGoto(idx){
+  if(idx<0||idx>=seq.length)return;
+  if(cur>=0) fzDone2(seq[cur]);
+  cur=idx; const id=seq[cur];
+  fzAct(id); lightPaths(); updInfo(id); updCtr();
+  if(demoMode) updDovItems();
+  const el=$(elId(id));if(el)el.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  const s=STEPS.find(x=>x.id===id);
+  if(s?.dec){
+    pending=id;
+    if(demoMode&&demoAuto){
+      const k={DB:'IVA',DA:'RC',DC:'PC'}[id];
+      const ch=demoAuto[k]||'sim';
+      setTimeout(()=>fzDec(ch),Math.max(spd*0.65,400));
+      return;
+    }
+    pause();
+    setTimeout(()=>{$('dpq').textContent=s.q||'';$('dpsub').textContent=s.sub||'';$('dpan').classList.add('open');},380);
+  }
+  if(id==='EN'){pause();setTimeout(()=>showFin(),700);}
+}
+
+function showFin(){
+  $('fini').textContent=demoMode?(demoAuto&&demoAuto.IVA==='sim'&&demoAuto.RC==='sim'&&demoAuto.PC==='sim'?'🎉':'🔄'):'🎉';
+  $('fint').textContent='Fluxo Concluído!';
+  $('fins').textContent=demoMode
+    ?'Demonstração concluída. Clique "Demo Não" para ver o caminho alternativo!'
+    :'Processo ZREG percorrido com sucesso.';
+  $('fin').classList.add('open');
+}
+
+function fzNext(){if(pending)return;if(cur>=seq.length-1)return;fzGoto(cur+1);}
+function fzPrev(){
+  pause();pending=null;$('dpan').classList.remove('open');
+  if(cur<=0){fzGoto(0);return;}
+  fzDeact(seq[cur]);doneSet.delete(seq[cur-1]);
+  const el=$(elId(seq[cur-1]));if(el)el.classList.remove('done');
+  cur-=2;fzGoto(cur+1);
+}
+
+function fzDec(ch){
+  if(!pending)return;
+  const s=STEPS.find(x=>x.id===pending);
+  $('dpan').classList.remove('open');
+  const chosen=ch==='sim'?s.sim:s.nao;
+  seq=[...seq.slice(0,cur+1),...chosen];
+  pending=null;
+  toast(ch==='sim'?'✓ Sim — avançando':'✗ Não — caminho alternativo',ch==='sim'?'ok':'wa');
+  setTimeout(()=>{playing=true;playBtn();adv();},420);
+}
+
+function fzTog(){playing?pause():fzPlay();}
+function fzPlay(){if(pending)return;playing=true;playBtn();adv();}
+function pause(){playing=false;clearTimeout(tmr);playBtn();}
+function adv(){if(!playing||pending)return;fzNext();if(pending||cur>=seq.length-1){pause();return;}tmr=setTimeout(adv,spd);}
+function playBtn(){const b=$('fzp');b.textContent=playing?'⏸ Pausar':'▶ Iniciar';b.classList.toggle('on',playing);}
+
+function fzDemo(allSim){
+  fzReset();
+  demoMode=true;
+  demoAuto=allSim
+    ?{IVA:'sim',RC:'sim',PC:'sim'}
+    :{IVA:'nao',RC:'nao',PC:'nao'};
+  const db=$('dbdg');
+  db.classList.add('on');
+  db.className='demo-b on '+(allSim?'demo-sim':'demo-nao');
+  db.textContent=allSim?'● DEMO — Caminho SIM':'● DEMO — Caminho NÃO';
+  $('dov').classList.add('on');
+  $('dov-hd').textContent=allSim?'🎬 Demo — Caminho Sim':'🎬 Demo — Caminho Não';
+  $('dov-hd').style.color=allSim?'var(--gn)':'var(--rd)';
+  updDovItems();
+  toast(allSim?'🎬 Demo: todos os Sim (caminho feliz)':'🎬 Demo: todos os Não (desvios)','in');
+  fzPlay();
+}
+
+function updDovItems(){
+  const steps=seq.filter(id=>!['ST','EN','2i','iva','g1','g2','g3'].includes(id));
+  $('dov-its').innerHTML=steps.map((id,i)=>{
+    const s=STEPS.find(x=>x.id===id)||{lbl:id};
+    const lbl=s.lbl.replace(/^\d+ · /,'').replace(/^◆ /,'◆ ').substring(0,28)+(s.lbl.length>32?'…':'');
+    const isDone=doneSet.has(id);
+    const isCur=seq[cur]===id;
+    return '<div class="dov-it'+(isDone?' dn':'')+(isCur?' cur':'')+'">'+(isDone?'✓ ':isCur?'▶ ':'  ')+lbl+'</div>';
+  }).join('');
+}
+
+function fzReset(){
+  pause();pending=null;cur=-1;doneSet=new Set();seq=[...SEQ_MAIN];
+  demoMode=false;demoAuto=null;
+  $('dpan').classList.remove('open');$('fin').classList.remove('open');
+  $('dbdg').classList.remove('on');$('dov').classList.remove('on');
+  document.querySelectorAll('.nd,.dmd,.circ').forEach(e=>e.classList.remove('act','done'));
+  document.querySelectorAll('.fp').forEach(p=>p.classList.remove('lit','donep'));
+  ['p-64b','p-cn13'].forEach(pid=>{const p=$(pid);if(p)p.classList.add('warn');});
+  updInfo(null);updCtr();
+  toast('↺ Reiniciado','in');
+}
+
+function setSp(btn){spd=+btn.dataset.v;document.querySelectorAll('.sp').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+
+function updInfo(id){
+  const n=$('ibn'),l=$('ibl'),r=$('ibr'),x=$('ibx'),d2=$('ibd2');
+  if(!id){n.textContent='—';n.style.cssText='';l.textContent='▶ Iniciar · → navegar · 🎬 Demo Sim/Não';r.textContent='';x.textContent='';d2.style.display='none';return;}
+  const s=STEPS.find(x=>x.id===id);if(!s)return;
+  const nm=id.match(/^\d+/)?.[0]||(s.dec?'◆':'ℹ');
+  n.textContent=nm;n.style.background=(s.col||'#555')+'22';n.style.color=s.col||'#888';
+  l.textContent=s.lbl.replace(/^\d+ · /,'').replace(/^[ℹ◆] /,'');
+  r.textContent=s.lane||'';r.style.color=s.col||'#888';
+  x.textContent=s.desc||'';d2.style.display=s.desc?'':'none';
+}
+function updCtr(){
+  const t=COUNTABLE.length,d=[...doneSet].filter(id=>COUNTABLE.includes(id)).length;
+  $('fctr').textContent=d+'/'+t;
+}
+
+let tT;
+function toast(m,type='in'){const el=$('tst');el.textContent=m;el.className='s '+type;clearTimeout(tT);tT=setTimeout(()=>el.classList.remove('s'),2800);}
+
+document.addEventListener('keydown',e=>{
+  if(!$('view-fluxo').classList.contains('on'))return;
+  if(e.key==='ArrowRight'||e.key===' '){e.preventDefault();pending?null:fzNext();}
+  if(e.key==='ArrowLeft'){e.preventDefault();fzPrev();}
+  if(e.key==='p'||e.key==='P')fzTog();
+  if((e.key==='s'||e.key==='S')&&pending)fzDec('sim');
+  if((e.key==='n'||e.key==='N')&&pending)fzDec('nao');
+  if(e.key==='Escape')fzReset();
+  if(e.key==='1')fzDemo(true);
+  if(e.key==='2')fzDemo(false);
+});
+
+/* Initialise warn paths on load */
+setTimeout(()=>{['p-64b','p-cn13'].forEach(pid=>{const p=$(pid);if(p)p.classList.add('warn');});},100);
+
+/* ══════════════════════════════════════
+   DASHBOARD ENGINE
+══════════════════════════════════════ */
+function dLoad(){
+  let data=[];
+  try{data=JSON.parse(localStorage.getItem('zreg_rqs')||'[]');}catch(e){}
+  const tot=data.length;
+  const val=data.reduce((a,b)=>a+(+b.valor||0),0);
+  const reg=data.filter(d=>d.cls==='REGULARIZAÇÃO').length;
+  const ano=data.filter(d=>d.cls==='ANOMALIA').length;
+
+  $('kv-t').textContent=tot;
+  $('kv-v').textContent=val.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+  $('kv-r').textContent=reg;$('ks-r').textContent=(tot?(reg/tot*100).toFixed(0):0)+'% do total';
+  $('kv-a').textContent=ano;$('ks-a').textContent=(tot?(ano/tot*100).toFixed(0):0)+'% do total';
+  $('dl-r').textContent=reg;$('dl-a').textContent=ano;$('dl-t').textContent=tot;
+  $('tbl-cnt').textContent=tot+' registros';
+
+  /* Donut */
+  const C=289;
+  const rD=tot?reg/tot*C:0,aD=tot?ano/tot*C:0;
+  $('dr-r').setAttribute('stroke-dasharray',rD+' '+(C-rD));
+  $('dr-a').setAttribute('stroke-dasharray',aD+' '+(C-aD));
+  $('dr-a').setAttribute('stroke-dashoffset',(72-rD).toString());
+  $('dr-pct').textContent=(tot?(reg/tot*100).toFixed(0):0)+'%';
+
+  /* Bars area */
+  const areas={};
+  data.forEach(d=>{areas[d.area]=(areas[d.area]||0)+1;});
+  const sorted=Object.entries(areas).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const mx=sorted[0]?.[1]||1;
+  $('bars-area').innerHTML=sorted.length?sorted.map(([a,n])=>'<div class="bi"><div class="bm"><span class="bl">'+a+'</span><span class="bv">'+n+'</span></div><div class="bt2"><div class="bf" style="width:'+(n/mx*100).toFixed(0)+'%;background:var(--ac)"></div></div></div>').join(''):'<div class="nd3" style="padding:10px">Sem dados.</div>';
+
+  /* Table */
+  $('nd3').style.display=tot?'none':'block';
+  $('dtbody').innerHTML=data.slice(0,25).map(d=>'<tr><td class="mono" style="font-size:11px;color:var(--ac)">'+d.proto+'</td><td style="font-size:11px;white-space:nowrap;color:var(--mu)">'+d.dt+'</td><td>'+d.sol+'</td><td>'+d.area+'</td><td>'+d.forn+'</td><td class="mono" style="font-weight:700">R$ '+(+d.valor||0).toFixed(2).replace('.',',')+'</td><td><span class="pill '+(d.cls==='REGULARIZAÇÃO'?'pg2':'pr2')+'">'+d.cls+'</span></td><td><span class="pill pb2">'+d.status+'</span></td></tr>').join('');
+}
+
+function dSample(){
+  const areas=['Operações Industriais','Manutenção','Engenharia','Compras','Administrativo','Logística'];
+  const forns=['Distribuidora Alfa','Serviços Beta','Industrial Gama'];
+  const sols=['Ana Silva','Carlos Mendes','Fernanda Costa','Roberto Alves'];
+  const recs=Array.from({length:10},(_,i)=>({
+    proto:'RC-ZREG-EX-'+(Date.now()-i*3600000),
+    dt:new Date(Date.now()-i*86400000).toLocaleString('pt-BR'),
+    sol:sols[i%4],area:areas[i%6],forn:forns[i%3],
+    valor:+(Math.random()*1390+110).toFixed(2),
+    cls:Math.random()>.2?'REGULARIZAÇÃO':'ANOMALIA',status:'Enviado'
+  }));
+  try{const a=JSON.parse(localStorage.getItem('zreg_rqs')||'[]');localStorage.setItem('zreg_rqs',JSON.stringify([...recs,...a]));}catch(e){}
+  dLoad();toast('✅ 10 registros de exemplo adicionados','ok');
+}
+
+function dClear(){if(!confirm('Apagar todos os dados?'))return;localStorage.removeItem('zreg_rqs');dLoad();toast('🗑 Dados apagados','wa');}
+
+dLoad();
+</script>
+</body>
+</html>
